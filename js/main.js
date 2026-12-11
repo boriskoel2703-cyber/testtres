@@ -61,5 +61,5 @@
   var bf=document.getElementById('bform');
   if(bf){bf.addEventListener('submit',function(e){e.preventDefault();var m=bf.querySelector('.fmsg');
     if(!bf.checkValidity()){m.textContent='Vul in wie je bent, je naam en je e-mail.';m.hidden=false;var f=bf.querySelector(':invalid');if(f)f.focus();return;}
-    m.textContent='Dit formulier wordt nog gekoppeld. Mail of bel me voor nu direct: info@tresormusic.nl of +31 6 48788618.';m.hidden=false;});}
+    m.textContent='Dit formulier wordt nog gekoppeld. Mail of bel Tresor voor nu direct: info@tresormusic.nl of +31 6 48788618.';m.hidden=false;});}
 })();

@@ -442,3 +442,59 @@ button{font-family:inherit}
 .spot-shadow{max-width:420px;filter:drop-shadow(0 18px 24px rgba(60,12,0,.4))}
 .ospot{filter:drop-shadow(0 22px 28px rgba(40,10,0,.45))}
 .muziek .spotify-wrap,.ospot .spotify-wrap{box-shadow:none}
+
+/* ===== HERO MET LOGO (homepage) ===== */
+.hero.hero--logo:before{background:radial-gradient(ellipse 60% 55% at 50% 48%,rgba(20,8,2,.55) 0%,rgba(20,8,2,.25) 60%,rgba(20,8,2,0) 100%),linear-gradient(180deg,rgba(20,8,2,.55) 0%,rgba(20,8,2,.1) 25%,rgba(20,8,2,.1) 60%,rgba(20,8,2,.65) 100%)}
+.hero .content.hero-logo{top:0;bottom:0;display:flex;align-items:center;padding:90px 0 clamp(70px,9vw,120px)}
+.hero .content.hero-logo .wrap{width:100%;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0}
+.hero-logo h1{max-width:none;margin:0;line-height:0;text-shadow:none}
+.hero-logo h1 img{display:block;width:clamp(260px,44vw,440px);height:auto;filter:drop-shadow(0 4px 18px rgba(20,8,2,.6)) drop-shadow(0 1px 2px rgba(20,8,2,.5))}
+.hero-logo .kicker{margin:clamp(14px,2vw,24px) 0 clamp(22px,3vw,34px);text-shadow:0 1px 10px rgba(20,8,2,.6)}
+.hero-logo .hbtns{display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero-logo .hbtns a{min-width:230px;text-align:center}
+.hero .btn-ghost{display:inline-block;color:#fff;font-weight:800;font-size:clamp(15px,1.3vw,18px);padding:14px 30px;border:2px solid rgba(255,255,255,.85);border-radius:999px;text-decoration:none;white-space:nowrap;background:rgba(20,8,2,.35);transition:background .2s,border-color .2s}
+.hero .btn-ghost:hover{background:#fff;color:#EC7203;border-color:#fff}
+.hero .btn-light:focus-visible,.hero .btn-ghost:focus-visible{outline:3px solid #FFD9B8;outline-offset:3px}
+#bio{scroll-margin-top:90px}
+@media (max-width:760px){.hero .content.hero-logo .wrap{align-items:center}.hero-logo h1 img{width:min(78vw,420px)}.hero-logo .hbtns a{min-width:210px}}
+.hero.hero--logo{height:min(94vh,890px);height:min(94svh,890px);min-height:560px}
+/* ===== MUZIEK: videoclips bovenaan + Spotify volle breedte ===== */
+.pclips .vslide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.vcard .vplay{position:relative;display:block}
+.vcard .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(40,12,4,.18);transition:background .3s}
+.vcard .play{width:58px;height:58px;border-radius:50%;background:linear-gradient(to top right,#EC7203 45%,#F7962A 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(40,12,4,.35);transition:transform .3s}
+.vcard .vplay:hover .play{transform:scale(1.12)}
+.vcard .vplay:hover .ov{background:rgba(40,12,4,.05)}
+.vcard .vplay:focus-visible{outline:3px solid #EC7203;outline-offset:-3px}
+.pclips .vfoot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(22px,3vw,32px)}
+.pclips .vnav{display:none;gap:10px}
+.pclips .vnav button{width:46px;height:46px;border-radius:50%;border:2px solid #EC7203;background:#fff;color:#EC7203;font-size:20px;font-weight:800;cursor:pointer}
+.pclips .vnav button:hover{background:#EC7203;color:#fff}
+@media (max-width:760px){
+ .pclips .vslide{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(clamp(20px,5vw,48px)*-1);padding:4px clamp(20px,5vw,48px) 18px;scroll-padding:0 clamp(20px,5vw,48px);scrollbar-width:none}
+ .pclips .vslide::-webkit-scrollbar{display:none}
+ .pclips .vcard{flex:0 0 82%;scroll-snap-align:start}
+ .pclips .vnav{display:flex}
+}
+.ofull{max-width:none}
+.ofull .otext{margin-bottom:clamp(22px,3vw,34px)}
+.ofull .otext p{max-width:620px}
+.ofull .ospot{width:100%}
+.ofull .ospot .spotify{height:420px}
+@media (max-width:760px){.ofull .ospot .spotify{height:380px}}
+.obwrap + .endsec{padding-top:clamp(90px,11vw,150px)}
+/* ===== REPERTOIRE (homepage) ===== */
+.repertoire{position:relative;background:#FAEFE6;margin-top:-1px;padding:clamp(56px,7vw,100px) 0 clamp(40px,5vw,70px)}
+.repertoire .rephead{max-width:680px}
+.repertoire h2{margin:10px 0 16px;font-size:clamp(34px,4.4vw,56px);font-weight:800;letter-spacing:-.03em;line-height:.98;color:var(--ink)}
+.repertoire .rephead p{margin:0;font-size:clamp(15px,1.25vw,17px);line-height:1.7;color:var(--muted)}
+.replist{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);border-top:2px solid var(--ink)}
+.replist li{display:flex;flex-direction:column;gap:3px;padding:18px 0 18px 28px;border-bottom:1px solid rgba(10,26,92,.14);position:relative}
+.replist li::before{content:"";position:absolute;left:0;top:24px;width:12px;height:12px;border-radius:50%;background:#EC7203;box-shadow:0 0 0 4px rgba(236,114,3,.15)}
+.replist b{font-size:clamp(17px,1.5vw,20px);font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.replist span{font-size:14px;color:var(--muted)}
+.replink{display:inline-block;margin-top:clamp(22px,3vw,32px);color:#EC7203;font-weight:800;text-decoration:none}
+.replink:hover{text-decoration:underline}
+#repertoire{scroll-margin-top:90px}
+@media (max-width:860px){.replist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.replist{grid-template-columns:1fr}}

@@ -11,21 +11,22 @@
 <link rel="preconnect" href="https://open.spotifycdn.com" crossorigin>
 <link rel="preconnect" href="https://i.scdn.co" crossorigin>
 <link rel="preload" as="image" href="images/hero-video-poster.webp">
+<link rel="preload" as="image" href="images/tresor-logo.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<header>
+<header class="home">
   <div class="wrap">
-    <a href="#top" aria-label="Tresor, naar boven"><img class="logo logo-light" src="images/tresor-logo.webp" alt="Tresor"><img class="logo logo-dark" src="images/tresor-logo.webp" alt="Tresor"></a>
+    <a class="hlogo" href="#top" aria-label="Tresor, naar boven"><img class="logo logo-light" src="images/tresor-logo-wit.webp" alt="Tresor"><img class="logo logo-dark" src="images/tresor-logo.webp" alt="Tresor"></a>
     <nav aria-label="Hoofdmenu"><a href="index.html" aria-current="page">Home</a><a href="biografie.html">Biografie</a><a href="muziek.html">Muziek</a><a href="agenda.html">Agenda</a><a class="mbtn" href="boeken.html">Boek Tresor</a></nav>
     <a class="btn" href="boeken.html">Boek Tresor</a>
     <button class="burger" type="button" aria-label="Menu openen" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
-<section class="hero" id="top" aria-label="Intro">
+<section class="hero hero--logo" id="top" aria-label="Intro">
   <video class="hero-bg" id="heroVideo" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="images/hero-video-poster.webp" src="video/hero.mp4" data-mobile="video/hero-mobiel.mp4" aria-hidden="true"></video>
   <script>
   (function(){
@@ -41,16 +42,17 @@
     ['touchstart','pointerdown','scroll','keydown'].forEach(function(e){ window.addEventListener(e,function(){ if(v.paused) play(); },{once:true,passive:true}); });
   })();
   </script>
-  <div class="content"><div class="wrap">
-    <div><span class="kicker">DJ · Producer · Zanger</span><h1>Van het eerste glas tot de laatste dans.</h1></div>
-    <div class="side"><a class="btn-light" href="boeken.html">Check je datum →</a><small>Feesten · events · samenwerkingen</small></div>
+  <div class="content hero-logo"><div class="wrap">
+    <h1><img src="images/tresor-logo.webp" alt="Tresor – DJ, producer en zanger" width="900" height="457" fetchpriority="high"></h1>
+    <span class="kicker">DJ · Producer · Zanger</span>
+    <div class="hbtns"><a class="btn-light" href="boeken.html">Check je datum →</a><a class="btn-ghost" href="#bio">Discover Tresor</a></div>
   </div></div>
   <svg class="diag" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
     <polygon points="0,10 100,0 100,10" fill="#FFF8F4"></polygon>
   </svg>
 </section>
 <div class="ticker-wrap">
-  <div class="ticker" aria-label="Boek Tresor of werk samen: artiesten, events, clubs, festivals, bruiloften en bedrijven"><div class="ticker-track" aria-hidden="true"><span>Boek Tresor</span><i aria-hidden="true">✦</i><span>Samenwerken?</span><i aria-hidden="true">✦</i><span>Artiesten</span><i aria-hidden="true">✦</i><span>Events</span><i aria-hidden="true">✦</i><span>Clubs</span><i aria-hidden="true">✦</i><span>Festivals</span><i aria-hidden="true">✦</i><span>Bruiloften</span><i aria-hidden="true">✦</i><span>Bedrijven</span><i aria-hidden="true">✦</i><span>Boek Tresor</span><i aria-hidden="true">✦</i><span>Samenwerken?</span><i aria-hidden="true">✦</i><span>Artiesten</span><i aria-hidden="true">✦</i><span>Events</span><i aria-hidden="true">✦</i><span>Clubs</span><i aria-hidden="true">✦</i><span>Festivals</span><i aria-hidden="true">✦</i><span>Bruiloften</span><i aria-hidden="true">✦</i><span>Bedrijven</span><i aria-hidden="true">✦</i></div></div>
+  <div class="ticker" aria-label="Stemmen in mijn hoofd – out now! Volg @tresor_music op Instagram"><div class="ticker-track" aria-hidden="true"><span>Stemmen in mijn hoofd – Out now!</span><i aria-hidden="true">✦</i><span>Follow @tresor_music on Instagram</span><i aria-hidden="true">✦</i><span>Stemmen in mijn hoofd – Out now!</span><i aria-hidden="true">✦</i><span>Follow @tresor_music on Instagram</span><i aria-hidden="true">✦</i><span>Stemmen in mijn hoofd – Out now!</span><i aria-hidden="true">✦</i><span>Follow @tresor_music on Instagram</span><i aria-hidden="true">✦</i><span>Stemmen in mijn hoofd – Out now!</span><i aria-hidden="true">✦</i><span>Follow @tresor_music on Instagram</span><i aria-hidden="true">✦</i><span>Stemmen in mijn hoofd – Out now!</span><i aria-hidden="true">✦</i><span>Follow @tresor_music on Instagram</span><i aria-hidden="true">✦</i><span>Stemmen in mijn hoofd – Out now!</span><i aria-hidden="true">✦</i><span>Follow @tresor_music on Instagram</span><i aria-hidden="true">✦</i><span>Stemmen in mijn hoofd – Out now!</span><i aria-hidden="true">✦</i><span>Follow @tresor_music on Instagram</span><i aria-hidden="true">✦</i><span>Stemmen in mijn hoofd – Out now!</span><i aria-hidden="true">✦</i><span>Follow @tresor_music on Instagram</span><i aria-hidden="true">✦</i></div></div>
 </div>
 
 <div class="mid">
@@ -98,14 +100,26 @@
         <line x1="0" y1="72" x2="720" y2="22" stroke="#EC7203" stroke-width="4" vector-effect="non-scaling-stroke"></line>
   </svg>
   <div class="wrap vgrid">
-    <a class="thumb big rv" href="https://www.youtube.com/" data-yt=""><img src="images/hero.webp" alt="Videoclip 100%" style="object-position:62% 30%" loading="lazy" decoding="async"><div class="ov"><div class="play"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="#fff"/></svg></div></div><div class="cap"><span>Nieuw</span><strong>100%</strong></div></a>
+    <a class="thumb big rv" href="https://www.youtube.com/watch?v=ZoHqLarDn4Y" data-yt="ZoHqLarDn4Y"><img src="images/hero.webp" alt="Videoclip La veo pasar" style="object-position:62% 30%" loading="lazy" decoding="async"><div class="ov"><div class="play"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="#fff"/></svg></div></div><div class="cap"><span>Videoclip</span><strong>La veo pasar</strong></div></a>
     <div class="vtext rv" style="--d:0.15s">
       <div class="label">Videoclips</div>
       <h2>Kijk mee</h2>
       <p>Van studio tot dansvloer. Bekijk de clips en zie hoe Tresor een zaal in beweging krijgt.</p>
       <a class="btn ytbtn" href="https://www.youtube.com/watch?v=R9sz8uHl9FY&amp;list=OLAK5uy_n5RzKGtCGg1JhrOX92lKKx80cFKfvM6YU" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#fff"/><path d="M10 8.8v6.4l5.4-3.2z" fill="#EC7203"/></svg>Alles op YouTube</a>
-      <div class="minis"><a class="mini" href="https://www.youtube.com/" data-yt=""><span class="mthumb"><img src="images/tresor-draaitafel.webp" alt="Videoclip La veo pasar" style="object-position:45% 40%" loading="lazy" decoding="async"></span><span class="mt"><strong>La veo pasar</strong><small>Videoclip</small></span></a><a class="mini" href="https://www.youtube.com/" data-yt=""><span class="mthumb"><img src="images/pressfoto.webp" alt="Videoclip [Clip 3]" style="object-position:50% 25%" loading="lazy" decoding="async"></span><span class="mt"><strong>[Clip 3]</strong><small>Videoclip</small></span></a></div>
+      <div class="minis"><a class="mini" href="https://www.youtube.com/watch?v=5aFqSHeN2L4" data-yt="5aFqSHeN2L4"><span class="mthumb"><img src="images/tresor-draaitafel.webp" alt="Videoclip Glijden" style="object-position:45% 40%" loading="lazy" decoding="async"></span><span class="mt"><strong>Glijden</strong><small>Videoclip</small></span></a><a class="mini" href="https://www.youtube.com/shorts/JOrwO4UhmVs" data-yt="JOrwO4UhmVs"><span class="mthumb"><img src="images/pressfoto.webp" alt="Short La veo pasar en Glijden" style="object-position:50% 25%" loading="lazy" decoding="async"></span><span class="mt"><strong>La veo pasar en Glijden</strong><small>Short</small></span></a><a class="mini" href="https://www.youtube.com/watch?v=Bb4qmBbqj6g" data-yt="Bb4qmBbqj6g"><span class="mthumb"><img src="images/tresor-uitgesneden.webp" alt="Videoclip No Fluía" style="object-position:50% 20%" loading="lazy" decoding="async"></span><span class="mt"><strong>No Fluía</strong><small>Videoclip</small></span></a></div>
     </div>
+  </div>
+</section>
+
+<section class="repertoire" id="repertoire">
+  <div class="wrap">
+    <div class="rephead rv">
+      <div class="label">Live</div>
+      <h2>Repertoire</h2>
+      <p>Met eigen tracks als Glijden, 100% en Ladies Night, aangevuld met bekendere hits, weet Tresor van elke dansvloer een groot feest te maken. Hieronder vind je een greep uit zijn zangrepertoire.</p>
+    </div>
+    <ul class="replist rv" style="--d:.1s"><li><b>Jouw blik</b><span>John West</span></li><li><b>Ik meen 't</b><span>André Hazes</span></li><li><b>Terug in de tijd</b><span>Yves Berendse</span></li><li><b>Mona Lisa</b><span>Robert van Hemert</span></li><li><b>Vanavond</b><span>Kris Kross Amsterdam</span></li><li><b>Jij liet me vallen</b><span>Tino Martin</span></li><li><b>Pa olvidarte</b><span>Rolf Sanchez</span></li><li><b>Alleen met jou</b><span>Emma Heesters</span></li><li><b>Moët dat nou</b><span>Robert van Hemert</span></li></ul>
+    <a class="replink" href="boeken.html">Dit op jouw feest? Check je datum →</a>
   </div>
 </section>
 
