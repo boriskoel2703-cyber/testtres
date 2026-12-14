@@ -65,7 +65,7 @@
     var d=Object.fromEntries(new FormData(bf).entries());
     if(d.botcheck){return;}
     var naam=(d.voornaam+' '+d.achternaam).trim();
-    var data={access_key:W3F_KEY,subject:'Nieuwe aanvraag via tresormusic.nl: '+(d.wie||'')+(d.datum?' op '+d.datum:''),from_name:'Tresor website',replyto:d.email,
+    var data={access_key:W3F_KEY,subject:'Nieuwe aanvraag via tresormusic.nl: '+(d.wie||'')+(d.datum?' op '+d.datum:''),from_name:'Tresormusic | Aanvraag',replyto:d.email,
       'Wie':d.wie,'Datum':d.datum||'-','Plaats':d.plaats||'-','Aantal gasten':d.gasten||'-','Wat boeken':d.wat,'Naam':naam,'E-mail':d.email,'Telefoon':d.telefoon||'-','Bericht':d.bericht||'-'};
     btn.disabled=true;var t=btn.textContent;btn.textContent='Versturen…';m.hidden=true;
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
