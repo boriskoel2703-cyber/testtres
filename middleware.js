@@ -40,7 +40,7 @@ export default async function middleware(request) {
   const secret = process.env.SITE_PASSWORD;
 
   // Inlogpagina is altijd bereikbaar
-  if (url.pathname === '/login.html' || url.pathname === '/login') return;
+  if (url.pathname === '/login' || url.pathname === '/login.html') return;
 
   // Inloggen
   if (url.pathname === '/api/login' && request.method === 'POST') {
@@ -52,12 +52,12 @@ export default async function middleware(request) {
         'Set-Cookie': `${COOKIE}=${await token(secret)}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
       });
     }
-    return redirect(request, `/login.html?fout=1&next=${encodeURIComponent(next)}`);
+    return redirect(request, `/login?fout=1&next=${encodeURIComponent(next)}`);
   }
 
   // Uitloggen
   if (url.pathname === '/api/logout') {
-    return redirect(request, '/login.html', {
+    return redirect(request, '/login', {
       'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`,
     });
   }
@@ -67,5 +67,5 @@ export default async function middleware(request) {
   if (secret && c && safeEqual(c, await token(secret))) return;
 
   // Anders naar de inlogpagina, met terugverwijzing
-  return redirect(request, `/login.html?next=${encodeURIComponent(url.pathname + url.search)}`);
+  return redirect(request, `/login?next=${encodeURIComponent(url.pathname + url.search)}`);
 }

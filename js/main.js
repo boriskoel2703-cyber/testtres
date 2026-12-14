@@ -57,9 +57,22 @@
   track.addEventListener('mouseenter',function(){clearInterval(timer)});track.addEventListener('mouseleave',restart);
   render(false);restart();
   }
-  // Boekingsformulier (nog te koppelen aan e-mail of een formulierdienst)
+  // Boekingsformulier via Web3Forms. Ontvanger wijzig je in het Web3Forms-dashboard, niet hier.
+  var W3F_KEY='535a3a91-ea84-4d09-ae64-497788162bfa';
   var bf=document.getElementById('bform');
-  if(bf){bf.addEventListener('submit',function(e){e.preventDefault();var m=bf.querySelector('.fmsg');
+  if(bf){bf.addEventListener('submit',function(e){e.preventDefault();var m=bf.querySelector('.fmsg'),btn=bf.querySelector('button[type=submit]');
     if(!bf.checkValidity()){m.textContent='Vul in wie je bent, je naam en je e-mail.';m.hidden=false;var f=bf.querySelector(':invalid');if(f)f.focus();return;}
-    m.textContent='Dit formulier wordt nog gekoppeld. Mail of bel Tresor voor nu direct: info@tresormusic.nl of +31 6 48788618.';m.hidden=false;});}
+    var d=Object.fromEntries(new FormData(bf).entries());
+    if(d.botcheck){return;}
+    var naam=(d.voornaam+' '+d.achternaam).trim();
+    var data={access_key:W3F_KEY,subject:'Nieuwe aanvraag via tresormusic.nl: '+(d.wie||'')+(d.datum?' op '+d.datum:''),from_name:'Tresor website',replyto:d.email,
+      'Wie':d.wie,'Datum':d.datum||'-','Plaats':d.plaats||'-','Aantal gasten':d.gasten||'-','Wat boeken':d.wat,'Naam':naam,'E-mail':d.email,'Telefoon':d.telefoon||'-','Bericht':d.bericht||'-'};
+    btn.disabled=true;var t=btn.textContent;btn.textContent='Versturen…';m.hidden=true;
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json()}).then(function(r){
+        if(r.success){bf.reset();m.textContent='Bedankt '+d.voornaam+'! Je aanvraag is binnen. Tresor neemt zo snel mogelijk contact met je op.';}
+        else{throw new Error(r.message)}
+      }).catch(function(){m.textContent='Versturen lukte niet. Mail of bel Tresor direct: info@tresormusic.nl of +31 6 48788618.';})
+      .finally(function(){m.hidden=false;btn.disabled=false;btn.textContent=t;});
+  });}
 })();
